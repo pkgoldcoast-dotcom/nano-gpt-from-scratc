@@ -1,6 +1,6 @@
 # nano-GPT 学习进度
 
-更新时间：2026-08-05
+更新时间：2026-08-06
 
 ## 已完成
 
@@ -222,8 +222,28 @@
 - 用户已理解 CLI mock 只验证参数解析与传递，不验证真实 checkpoint 内容或生成逻辑
 - 用户已理解原子保存通过“临时文件写入成功后再替换”保护旧 checkpoint，以及只恢复模型权重而不恢复 AdamW 状态仍能运行但不属于连续续训
 
+### 工程收口与 GitHub 发布
+
+**章节状态：已完成。** 代码、教学材料、测试和项目说明已纳入版本控制并推送 GitHub；nanoGPT 的实现与工程交付已收口，但项目整体仍需通过综合答辩后才能标记毕业。
+
+- 完善 `.gitignore`，忽略 `data/`、`runs/`、`*.pt`、`*.pth`、Python/Jupyter 缓存、本地环境与系统临时文件
+- 删除无用的 `Untitled.ipynb`，并将第二份教学文件统一命名为 `02-transformer-block-explained.ipynb`
+- 创建 `README.md`，记录项目目标、架构、环境、训练、续训、生成、实验、测试、参考结果和已知边界
+- 初始化 Git `main` 分支，审核待跟踪文件与未忽略大文件，确认数据和约 345 MiB checkpoint 未进入版本库
+- 首次提交：`a268275 Initial nanoGPT implementation and learning artifacts`
+- 本地 `main` 已设置为跟踪 `origin/main`，推送后本地与远程 commit 一致
+- GitHub 仓库：`https://github.com/pkgoldcoast-dotcom/nano-gpt-from-scratc`
+- 仓库名末尾采用用户已确认保留的 `scratc` 拼写，不再作为待办项
+
 ## 下一步
 
-初始化 Git 并完成第一次受控提交：先审查 `.gitignore`，确保 `data/`、`runs/`、checkpoint、缓存和 notebook 临时文件不会进入版本库；再检查待跟踪文件清单，创建初始提交。不得把大型模型文件或训练数据加入 Git。
+进行 nanoGPT 综合答辩，至少覆盖：
+
+- 从 `(B,T)` token 输入到 `(B,T,V)` logits、标量 loss 与梯度更新的完整链路
+- target 重复移位、过拟合、checkpoint 中断和 CUDA RNG 恢复的调试证据链
+- temperature、top-k 和 prompt 控制实验的设计、结果与结论边界
+- `checkpoint.pt` / `latest.pt`、训练 / 续训 / 生成 / 测试之间的系统关系
+
+综合答辩通过后，更新本文件并创建一个小型 follow-up commit，正式将 nanoGPT 项目标记为毕业，再切换到 AMC 科研升级。
 
 损坏 checkpoint、缺少字段、resume step 已达到 `max_iters` 等失败路径，以及严格可复现的断点续训，均为选做项，不作为当前收口前置条件。
